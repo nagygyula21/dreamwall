@@ -1,4 +1,4 @@
-# Dreamwall
+# <img src="docs/icon.png" width="48" height="48" alt=""> Dreamwall
 
 A GNOME Shell extension that generates wallpapers from a text prompt with AI.
 
