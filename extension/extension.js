@@ -220,7 +220,8 @@ export default class DreamwallExtension extends Extension {
                 throw new Error(_('Set the API address in the settings'));
             const token = await lookupApiKey('openai');
             const model = this._settings.get_string('openai-model');
-            return OpenAI.generate(this._session, {baseUrl, token, model, ...request}, cancellable);
+            const seed = this._settings.get_boolean('openai-seed');
+            return OpenAI.generate(this._session, {baseUrl, token, model, seed, ...request}, cancellable);
         }
         case 'comfyui': {
             const baseUrl = this._settings.get_string('comfyui-url');

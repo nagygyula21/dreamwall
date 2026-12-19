@@ -117,6 +117,13 @@ export default class DreamwallPreferences extends ExtensionPreferences {
         openaiGroup.add(this._entryRow(settings, 'openai-model', _('Model')));
         openaiGroup.add(this._apiKeyRow(window, 'openai', _('API key')));
 
+        const seedRow = new Adw.SwitchRow({
+            title: _('Random seed'),
+            subtitle: _('Needed by services that return the same image for the same prompt, such as Pollinations'),
+        });
+        settings.bind('openai-seed', seedRow, 'active', Gio.SettingsBindFlags.DEFAULT);
+        openaiGroup.add(seedRow);
+
         const comfyGroup = new Adw.PreferencesGroup({
             title: 'ComfyUI',
             description: _('Use a workflow exported in API format, with %prompt%, %width%, %height% and %seed% as placeholders'),

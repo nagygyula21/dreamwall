@@ -78,6 +78,10 @@
       <default>''</default>
       <summary>Image model of the OpenAI-compatible API</summary>
     </key>
+    <key name="openai-seed" type="b">
+      <default>false</default>
+      <summary>Send a random seed with each request</summary>
+    </key>
     <key name="comfyui-url" type="s">
       <default>'http://127.0.0.1:8188'</default>
       <summary>Address of the ComfyUI server</summary>

@@ -2,11 +2,13 @@ import GLib from 'gi://GLib';
 
 import {getBytes, postJson} from './http.js';
 
-export async function generate(session, {baseUrl, token, model, prompt, width, height}, cancellable) {
+export async function generate(session, {baseUrl, token, model, seed, prompt, width, height}, cancellable) {
     const url = `${baseUrl.replace(/\/+$/, '')}/images/generations`;
     const body = {prompt, n: 1, size: `${width}x${height}`};
     if (model)
         body.model = model;
+    if (seed)
+        body.seed = Math.floor(Math.random() * 2 ** 31);
 
     const {status, json} = await postJson(session, url, token, body, cancellable);
     const image = json.data?.[0];
