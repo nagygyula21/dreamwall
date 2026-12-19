@@ -55,10 +55,10 @@ class DreamwallIndicator extends PanelMenu.Button {
         this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
         this._history = new HistorySection(settings);
         this.menu.addMenuItem(this._history);
-        this.menu.connect('open-state-changed', (_menu, open) => {
+        this.menu.connectObject('open-state-changed', (_menu, open) => {
             if (open)
                 this._history.refresh();
-        });
+        }, this);
 
         this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
         this.menu.addAction(_('Settings'), () => extension.openPreferences());
