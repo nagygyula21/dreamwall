@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <enum id="org.gnome.shell.extensions.dreamwall.Backend">
+    <value nick="cloudflare" value="0"/>
+    <value nick="openai" value="1"/>
+    <value nick="comfyui" value="2"/>
+  </enum>
+
+  <enum id="org.gnome.shell.extensions.dreamwall.FitMode">
+    <value nick="zoom" value="0"/>
+    <value nick="scaled" value="1"/>
+    <value nick="stretched" value="2"/>
+    <value nick="centered" value="3"/>
+    <value nick="wallpaper" value="4"/>
+    <value nick="spanned" value="5"/>
+  </enum>
+
+  <enum id="org.gnome.shell.extensions.dreamwall.AspectRatio">
+    <value nick="auto" value="0"/>
+    <value nick="1:1" value="1"/>
+    <value nick="16:9" value="2"/>
+    <value nick="16:10" value="3"/>
+    <value nick="21:9" value="4"/>
+    <value nick="32:9" value="5"/>
+    <value nick="9:16" value="6"/>
+  </enum>
+
+  <enum id="org.gnome.shell.extensions.dreamwall.Resolution">
+    <value nick="hd" value="0"/>
+    <value nick="fullhd" value="1"/>
+    <value nick="qhd" value="2"/>
+    <value nick="uhd" value="3"/>
+  </enum>
+
+  <enum id="org.gnome.shell.extensions.dreamwall.AutoOrder">
+    <value nick="sequential" value="0"/>
+    <value nick="random" value="1"/>
+  </enum>
+
+  <schema id="org.gnome.shell.extensions.dreamwall" path="/org/gnome/shell/extensions/dreamwall/">
+    <key name="backend" enum="org.gnome.shell.extensions.dreamwall.Backend">
+      <default>'cloudflare'</default>
+      <summary>Image generation backend</summary>
+    </key>
+    <key name="prompts" type="aa{ss}">
+      <default>[{'name': 'Mountain morning', 'subject': 'mountains', 'style': 'photorealistic', 'mood': 'at sunrise', 'colors': '', 'extra': 'a calm lake'}]</default>
+      <summary>Saved prompts</summary>
+    </key>
+    <key name="active-prompt" type="i">
+      <default>0</default>
+      <summary>Index of the prompt used for generation</summary>
+    </key>
+    <key name="aspect-ratio" enum="org.gnome.shell.extensions.dreamwall.AspectRatio">
+      <default>'auto'</default>
+      <summary>Aspect ratio of the generated image</summary>
+    </key>
+    <key name="resolution" enum="org.gnome.shell.extensions.dreamwall.Resolution">
+      <default>'fullhd'</default>
+      <summary>Resolution of the generated image</summary>
+    </key>
+    <key name="fit-mode" enum="org.gnome.shell.extensions.dreamwall.FitMode">
+      <default>'zoom'</default>
+      <summary>How the image is fitted to the screen</summary>
+    </key>
+    <key name="cloudflare-account-id" type="s">
+      <default>''</default>
+      <summary>Cloudflare account ID</summary>
+    </key>
+    <key name="cloudflare-model" type="s">
+      <default>'@cf/black-forest-labs/flux-1-schnell'</default>
+      <summary>Cloudflare Workers AI image model</summary>
+    </key>
+    <key name="openai-url" type="s">
+      <default>''</default>
+      <summary>Base URL of the OpenAI-compatible API</summary>
+    </key>
+    <key name="openai-model" type="s">
+      <default>''</default>
+      <summary>Image model of the OpenAI-compatible API</summary>
+    </key>
+    <key name="comfyui-url" type="s">
+      <default>'http://127.0.0.1:8188'</default>
+      <summary>Address of the ComfyUI server</summary>
+    </key>
+    <key name="comfyui-workflow" type="s">
+      <default>''</default>
+      <summary>Path of the ComfyUI workflow in API format</summary>
+    </key>
+    <key name="image-folder" type="s">
+      <default>''</default>
+      <summary>Folder of the generated images; empty means the default folder</summary>
+    </key>
+    <key name="keep-images" type="u">
+      <range min="1" max="1000"/>
+      <default>20</default>
+      <summary>Number of generated images to keep</summary>
+    </key>
+    <key name="auto-generate" type="b">
+      <default>false</default>
+      <summary>Generate new wallpapers automatically</summary>
+    </key>
+    <key name="auto-interval" type="u">
+      <range min="1" max="10080"/>
+      <default>60</default>
+      <summary>Minutes between automatic generations</summary>
+    </key>
+    <key name="auto-order" enum="org.gnome.shell.extensions.dreamwall.AutoOrder">
+      <default>'sequential'</default>
+      <summary>Order of the prompts used for automatic generation</summary>
+    </key>
+    <key name="last-generated" type="x">
+      <default>0</default>
+      <summary>Time of the last generation, in seconds since the Unix epoch</summary>
+    </key>
+  </schema>
+</schemalist>

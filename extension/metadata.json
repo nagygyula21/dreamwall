@@ -1,0 +1,8 @@
+{
+  "uuid": "dreamwall@nagygyula21",
+  "name": "Dreamwall",
+  "description": "Generate AI wallpapers from your own prompts.\n\nBuild a prompt from a subject, style, mood and colors, or describe the image in your own words. Generate a new wallpaper from the panel menu, or automatically at a set interval. Previous wallpapers can be restored from the history.\n\nSupported services:\n* Cloudflare Workers AI\n* OpenAI-compatible image APIs, such as OpenAI, Gemini or Open WebUI\n* ComfyUI on your own computer or server\n\nYour prompts are sent to the service you choose. Cloud services need an account and an API key, which is stored in the GNOME keyring.",
+  "settings-schema": "org.gnome.shell.extensions.dreamwall",
+  "shell-version": ["48", "49", "50", "51"],
+  "url": "https://github.com/nagygyula21/dreamwall"
+}
