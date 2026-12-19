@@ -2,6 +2,8 @@
 
 A GNOME Shell extension that generates wallpapers from a text prompt with AI.
 
+![Top bar menu](docs/screenshot-menu.png)
+
 ## Features
 
 - Generate a new wallpaper from the top bar menu
@@ -12,6 +14,9 @@ A GNOME Shell extension that generates wallpapers from a text prompt with AI.
 - Choose how the image fits the screen (zoom, scaled, stretched…)
 - Preview the current wallpaper and switch back to earlier ones from the top bar menu
 - Keeps only the last generated images, in a folder of your choice
+
+![General settings](docs/screenshot-general.png)
+![Prompt settings](docs/screenshot-prompts.png)
 
 ## Backends
 
