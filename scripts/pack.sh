@@ -9,7 +9,7 @@ gnome-extensions pack extension \
     --extra-source=backends \
     --extra-source=history.js \
     --extra-source=imageSize.js \
+    --extra-source=prefs \
     --extra-source=prompts.js \
-    --extra-source=promptsPage.js \
     --extra-source=secret.js \
     --extra-source=storage.js

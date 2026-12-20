@@ -4,7 +4,7 @@ import GObject from 'gi://GObject';
 import Soup from 'gi://Soup';
 import St from 'gi://St';
 
-import {Extension, gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
+import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
@@ -32,8 +32,8 @@ function pickRandom(indices, current) {
 
 const DreamwallIndicator = GObject.registerClass(
 class DreamwallIndicator extends PanelMenu.Button {
-    _init(extension, settings) {
-        super._init(0.0, _('Dreamwall'));
+    constructor(extension, settings) {
+        super(0.0, 'Dreamwall');
         this._settings = settings;
 
         this.add_child(new St.Icon({
@@ -41,15 +41,15 @@ class DreamwallIndicator extends PanelMenu.Button {
             style_class: 'system-status-icon',
         }));
 
-        this._generateItem = new PopupMenu.PopupMenuItem(_('Generate New Wallpaper'));
+        this._generateItem = new PopupMenu.PopupMenuItem('Generate New Wallpaper');
         this._generateItem.connect('activate', () => extension.generate());
         this.menu.addMenuItem(this._generateItem);
 
-        this._randomItem = new PopupMenu.PopupMenuItem(_('Generate with Random Prompt'));
+        this._randomItem = new PopupMenu.PopupMenuItem('Generate with Random Prompt');
         this._randomItem.connect('activate', () => extension.generateRandom());
         this.menu.addMenuItem(this._randomItem);
 
-        this._promptsItem = new PopupMenu.PopupSubMenuMenuItem(_('Generate with'));
+        this._promptsItem = new PopupMenu.PopupSubMenuMenuItem('Generate with');
         this.menu.addMenuItem(this._promptsItem);
 
         this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
@@ -61,7 +61,7 @@ class DreamwallIndicator extends PanelMenu.Button {
         }, this);
 
         this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
-        this.menu.addAction(_('Settings'), () => extension.openPreferences());
+        this.menu.addAction('Settings', () => extension.openPreferences());
 
         this._settings.connectObject(
             'changed::prompts', () => this._updatePrompts(extension),
@@ -88,7 +88,7 @@ class DreamwallIndicator extends PanelMenu.Button {
         this._generateItem.setSensitive(!busy);
         this._randomItem.setSensitive(!busy);
         this._promptsItem.setSensitive(!busy);
-        this._generateItem.label.text = busy ? _('Generating…') : _('Generate New Wallpaper');
+        this._generateItem.label.text = busy ? 'Generating…' : 'Generate New Wallpaper';
     }
 });
 
@@ -182,7 +182,7 @@ export default class DreamwallExtension extends Extension {
             await this._removeOldImages(cancellable);
         } catch (e) {
             if (!cancellable.is_cancelled())
-                Main.notifyError(_('Dreamwall'), e.message);
+                Main.notifyError('Dreamwall', e.message);
         } finally {
             if (this._cancellable === cancellable) {
                 this._cancellable = null;
@@ -195,7 +195,7 @@ export default class DreamwallExtension extends Extension {
         const prompts = this._settings.get_value('prompts').deepUnpack();
         const prompt = buildPrompt(prompts[this._settings.get_int('active-prompt')] ?? prompts[0] ?? {});
         if (!prompt)
-            throw new Error(_('The selected prompt is empty'));
+            throw new Error('The selected prompt is empty');
         return prompt;
     }
 
@@ -210,14 +210,14 @@ export default class DreamwallExtension extends Extension {
             const accountId = this._settings.get_string('cloudflare-account-id');
             const token = await lookupApiKey('cloudflare');
             if (!accountId || !token)
-                throw new Error(_('Set the Cloudflare account ID and API token in the settings'));
+                throw new Error('Set the Cloudflare account ID and API token in the settings');
             const model = this._settings.get_string('cloudflare-model');
             return Cloudflare.generate(this._session, {accountId, token, model, ...request}, cancellable);
         }
         case 'openai': {
             const baseUrl = this._settings.get_string('openai-url');
             if (!baseUrl)
-                throw new Error(_('Set the API address in the settings'));
+                throw new Error('Set the API address in the settings');
             const token = await lookupApiKey('openai');
             const model = this._settings.get_string('openai-model');
             const seed = this._settings.get_boolean('openai-seed');
@@ -227,11 +227,11 @@ export default class DreamwallExtension extends Extension {
             const baseUrl = this._settings.get_string('comfyui-url');
             const workflowPath = this._settings.get_string('comfyui-workflow');
             if (!workflowPath)
-                throw new Error(_('Choose a ComfyUI workflow in the settings'));
+                throw new Error('Choose a ComfyUI workflow in the settings');
             return ComfyUI.generate(this._session, {baseUrl, workflowPath, ...request}, cancellable);
         }
         default:
-            throw new Error(_('Unknown backend'));
+            throw new Error('Unknown backend');
         }
     }
 

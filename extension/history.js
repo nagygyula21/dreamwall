@@ -5,7 +5,6 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import St from 'gi://St';
 
-import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
 import {deleteImages, imageFolder, listImages, setWallpaper} from './storage.js';
@@ -17,8 +16,10 @@ const PREVIEW_WIDTH = 320;
 const PREVIEW_HEIGHT = 180;
 
 function report(e) {
-    if (!e.matches?.(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED) &&
-        !e.matches?.(Gio.IOErrorEnum, Gio.IOErrorEnum.NOT_FOUND))
+    const expected = e instanceof GLib.Error &&
+        (e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED) ||
+         e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.NOT_FOUND));
+    if (!expected)
         console.error(e);
 }
 
@@ -54,11 +55,11 @@ export class HistorySection extends PopupMenu.PopupMenuSection {
         this._previewItem.add_child(this._preview);
         this.addMenuItem(this._previewItem);
 
-        this._historyItem = new PopupMenu.PopupSubMenuMenuItem(_('History'));
+        this._historyItem = new PopupMenu.PopupSubMenuMenuItem('History');
         this.addMenuItem(this._historyItem);
 
-        this.addAction(_('Clear History'), () => this._clear().catch(report));
-        this.addAction(_('Open Wallpaper Folder'), () => this._openFolder());
+        this.addAction('Clear History', () => this._clear().catch(report));
+        this.addAction('Open Wallpaper Folder', () => this._openFolder());
     }
 
     destroy() {
